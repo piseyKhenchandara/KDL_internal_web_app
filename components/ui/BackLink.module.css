@@ -1,0 +1,7 @@
+.backLink {
+  font-size: 12px;
+  color: var(--ink-soft);
+  text-align: center;
+  margin-top: 12px;
+  cursor: pointer;
+}

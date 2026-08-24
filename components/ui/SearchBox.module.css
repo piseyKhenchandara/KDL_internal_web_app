@@ -1,0 +1,29 @@
+.searchBox {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--cream);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  margin: 16px 0 14px;
+}
+
+.searchBox svg {
+  width: 16px;
+  height: 16px;
+  stroke: var(--ink-soft);
+  fill: none;
+  stroke-width: 2;
+  flex-shrink: 0;
+}
+
+.searchBox input {
+  border: none;
+  background: none;
+  outline: none;
+  font-family: 'Kantumruy Pro', sans-serif;
+  font-size: 13.5px;
+  color: var(--ink);
+  flex: 1;
+}
