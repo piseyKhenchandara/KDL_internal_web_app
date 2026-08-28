@@ -16,7 +16,7 @@ export interface Product {
 
 export interface CartItem extends Product {
   qty: number;
-  freeQty?: number;
+  freeQty: number;
 }
 
 export type Screen = 'outlet' | 'order' | 'review' | 'confirm' | 'account' | 'roleSelect' | 'depot' | 'history' | 'admin';
