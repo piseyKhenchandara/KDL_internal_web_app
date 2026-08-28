@@ -109,7 +109,7 @@ export default function OutletScreen({ outlets, onSelect, onAddOutlet, onOpenAcc
         <img src="/image.png" alt="KDL" className={styles.logo} />
         <div className={styles.center}>
           <h1>សួស្តី សុខ ដារា</h1>
-          <p>Sale Rep</p>
+          <p>តំណាងចែកចាយ</p>
         </div>
         <div className={styles.profilePic} onClick={onOpenAccount}>
           <img src="/sale.png" alt="Sale Rep" />
@@ -118,7 +118,7 @@ export default function OutletScreen({ outlets, onSelect, onAddOutlet, onOpenAcc
 
       <div className={styles.bodyScroll}>
         <div className={styles.searchRow}>
-          <SearchBox value={search} onChange={setSearch} placeholder="Search outlet..." />
+          <SearchBox value={search} onChange={setSearch} placeholder="ស្វែងរកហាង..." />
           <div className={styles.addBtn} onClick={() => setModalOpen(true)} title="Add new outlet">
             <svg viewBox="0 0 24 24">
               <line x1="12" y1="5" x2="12" y2="19" />
@@ -144,32 +144,32 @@ export default function OutletScreen({ outlets, onSelect, onAddOutlet, onOpenAcc
       </div>
 
       <ModalSheet open={modalOpen} onClose={() => setModalOpen(false)}>
-        <h2 className={styles.modalTitle}>Add New Outlet</h2>
-        <p className={styles.modalSubtitle}>Enter outlet information</p>
+        <h2 className={styles.modalTitle}>បន្ថែមហាងថ្មី</h2>
+        <p className={styles.modalSubtitle}>បំពេញព័ត៌មានហាង</p>
         <input
           ref={nameRef}
           className={styles.formInput}
-          placeholder="Outlet name"
+          placeholder="ឈ្មោះហាង"
           value={name}
           onChange={(e) => { setName(e.target.value); setError(false); }}
         />
         <input
           className={styles.formInput}
-          placeholder="Area / District"
+          placeholder="តំបន់ / ស្រុក"
           value={area}
           onChange={(e) => { setArea(e.target.value); setError(false); }}
         />
         <input
           className={styles.formInput}
-          placeholder="Phone number (optional)"
+          placeholder="លេខទូរស័ព្ទ (ស្រេចចិត្ត)"
           value={phone}
           onChange={(e) => setPhone(e.target.value)}
         />
-        {error && <div className={styles.formError}>Please enter name and area</div>}
+        {error && <div className={styles.formError}>សូមបំពេញឈ្មោះ និងតំបន់</div>}
         <div className={styles.btnRow}>
-          <button className={styles.confirmBtn} onClick={handleSave}>Save & Continue</button>
+          <button className={styles.confirmBtn} onClick={handleSave}>រក្សាទុក & បន្ត</button>
         </div>
-        <div className={styles.cancelLink} onClick={() => setModalOpen(false)}>Cancel</div>
+        <div className={styles.cancelLink} onClick={() => setModalOpen(false)}>បោះបង់</div>
       </ModalSheet>
 
       {historyOutlet && (

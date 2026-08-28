@@ -1,5 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
+import styles from "./page.module.css";
+import { AppProvider } from "@/lib/AppContext";
+import { DistrictProvider } from "@/lib/DistrictContext";
 
 export const metadata: Metadata = {
   title: "KDL បញ្ជាទិញ",
@@ -25,7 +28,17 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           rel="stylesheet"
         />
       </head>
-      <body>{children}</body>
+      <body>
+        <AppProvider>
+          <DistrictProvider>
+            <div className={styles.stage}>
+              <div className={styles.appScreen}>
+                {children}
+              </div>
+            </div>
+          </DistrictProvider>
+        </AppProvider>
+      </body>
     </html>
   );
 }

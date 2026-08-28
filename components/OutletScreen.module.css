@@ -38,18 +38,17 @@
 }
 
 .center h1 {
-  font-size: 14px;
+  font-size: 17px;
   font-weight: 600;
   margin: 0;
 }
 
 .center p {
-  font-size: 10.5px;
+  font-size: 13px;
   opacity: 0.85;
   margin: 2px 0 0;
 }
 
-/* Dashboard */
 .dashboard {
   background: var(--white);
   border: 1px solid var(--line);
@@ -59,7 +58,7 @@
 }
 
 .dashboardTitle {
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 600;
   color: var(--ink-soft);
   margin-bottom: 10px;
@@ -79,7 +78,7 @@
 }
 
 .statNumber {
-  font-size: 20px;
+  font-size: 22px;
   font-weight: 700;
   color: var(--ink);
 }
@@ -93,7 +92,7 @@
 }
 
 .statLabel {
-  font-size: 10px;
+  font-size: 12px;
   color: var(--ink-soft);
   margin-top: 2px;
 }
@@ -170,20 +169,20 @@
 }
 
 .sectionLabel {
-  font-size: 12px;
+  font-size: 14px;
   color: var(--ink-soft);
   margin: 14px 0 8px;
   font-weight: 500;
 }
 
 .modalTitle {
-  font-size: 15px;
+  font-size: 18px;
   font-weight: 600;
   margin: 0 0 4px;
 }
 
 .modalSubtitle {
-  font-size: 12px;
+  font-size: 14px;
   color: var(--ink-soft);
   margin: 0 0 16px;
 }
@@ -191,7 +190,7 @@
 .formInput {
   width: 100%;
   font-family: 'Kantumruy Pro', sans-serif;
-  font-size: 13px;
+  font-size: 15px;
   padding: 10px 12px;
   border: 1px solid var(--line);
   border-radius: var(--radius-sm);
@@ -206,7 +205,7 @@
 }
 
 .formError {
-  font-size: 11.5px;
+  font-size: 13px;
   color: var(--red-700);
   margin: -3px 0 10px;
 }
@@ -225,13 +224,13 @@
   background: var(--red-600);
   color: #fff;
   font-family: 'Kantumruy Pro', sans-serif;
-  font-size: 14px;
+  font-size: 16px;
   font-weight: 600;
   cursor: pointer;
 }
 
 .cancelLink {
-  font-size: 12px;
+  font-size: 14px;
   color: var(--ink-soft);
   text-align: center;
   margin-top: 12px;

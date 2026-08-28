@@ -85,6 +85,29 @@
   margin-bottom: 5px;
 }
 
+.slipSectionLabel {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--red-600);
+  margin: 8px 0 4px;
+  padding-top: 6px;
+  border-top: 1px dashed var(--line);
+}
+
+.slipSectionLabel:first-child {
+  border-top: none;
+  padding-top: 0;
+}
+
+.slipSectionLabelRingpull {
+  font-size: 11px;
+  font-weight: 700;
+  color: #2563eb;
+  margin: 8px 0 4px;
+  padding-top: 6px;
+  border-top: 1px dashed var(--line);
+}
+
 .slipItem span:last-child {
   font-weight: 500;
 }

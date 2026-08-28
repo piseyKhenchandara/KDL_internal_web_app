@@ -13,13 +13,17 @@ const IMG = {
 
 
 export const PRODUCTS: Product[] = [
-  {id:"w1", cat:"water", name:"ទឹកកាំបូឌា ១៥០០ ម.ល", meta:"1500ml PETs", price:4.60, img:IMG.water1500},
-  {id:"w2", cat:"water", name:"ទឹកកាំបូឌា ៥០០ ម.ល", meta:"500ml PETs", price:3.00, img:IMG.water500},
-  {id:"b1", cat:"beer", name:"ស្រាបៀរកាំបូឌា ព្រីមៀម", meta:"330ml, 4.4%", price:13.25, img:IMG.beer},
-  {id:"b2", cat:"beer", name:"កាំបូឌា ឡាយស៍", meta:"330ml, 4%", price:13.25, img:IMG.lite},
-  {id:"b3", cat:"beer", name:"កាំបូឌា ខ្មៅ", meta:"330ml, 5%", price:18.10, img:IMG.black},
+  {id:"w1", cat:"water", name:"ទឹកកម្ពុជា ១៥០០ ម.ល", meta:"1500ml PETs", price:4.60, img:IMG.water1500},
+  {id:"w2", cat:"water", name:"ទឹកកម្ពុជា ៥០០ ម.ល", meta:"500ml PETs", price:3.00, img:IMG.water500},
+  {id:"b1", cat:"beer", name:"ស្រាបៀរកម្ពុជា ព្រីមៀម", meta:"330ml, 4.4%", price:13.25, img:IMG.beer},
+  {id:"b2", cat:"beer", name:"កម្ពុជា ឡាយស៍", meta:"330ml, 4%", price:13.25, img:IMG.lite},
+  {id:"b3", cat:"beer", name:"កម្ពុជា ខ្មៅ", meta:"330ml, 5%", price:18.10, img:IMG.black},
   {id:"v1", cat:"bev", name:"អិចប្រេស", meta:"500ml PETs", price:12.10, img:IMG.exprez},
-  {id:"v2", cat:"bev", name:"អាយស៍ ខូឡា", meta:"500ml PETs", price:9.70, img:IMG.ize}
+  {id:"v2", cat:"bev", name:"អាយស៍ ខូឡា", meta:"500ml PETs", price:9.70, img:IMG.ize},
+  {id:"rp1", cat:"ringpull", name:"កម្ពុជា ព្រីមៀម ", meta:"Ring Pull", price:0, img:"/ringbull/cambodia_beer_opener_red_can.png"},
+  {id:"rp2", cat:"ringpull", name:"កម្ពុជា ឡាយស៍ ", meta:"Ring Pull", price:0, img:"/ringbull/cambodia_beer_openner_blue.png"},
+  {id:"rp3", cat:"ringpull", name:"កម្ពុជា ខ្មៅ ", meta:"Ring Pull", price:0, img:"/ringbull/cambodia_black_beer_opener.jpg"},
+  {id:"rp4", cat:"ringpull", name:"គីស ឡាយស៍ ", meta:"Ring Pull", price:0, img:"/ringbull/kizz_blue_can_opener.jpg"}
 ];
 
 export { IMG };

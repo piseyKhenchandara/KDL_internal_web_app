@@ -27,7 +27,7 @@ const ALL_PRODUCTS = [
 
 const SAMPLE_ORDERS = [
   {
-    id: '1024', date: '15/08/2026', status: 'Confirmed',
+    id: '1024', date: '15/08/2026', status: 'បានបញ្ជាក់',
     products: [
       { name: 'ទឹកកាំបូឌា ១៥០០', qty: 50 },
       { name: 'ស្រាបៀរកាំបូឌា', qty: 40 },
@@ -35,7 +35,7 @@ const SAMPLE_ORDERS = [
     ],
   },
   {
-    id: '1018', date: '10/08/2026', status: 'Confirmed',
+    id: '1018', date: '10/08/2026', status: 'បានបញ្ជាក់',
     products: [
       { name: 'ទឹកកាំបូឌា ៥០០', qty: 100 },
       { name: 'កាំបូឌា ឡាយស៍', qty: 50 },
@@ -45,14 +45,14 @@ const SAMPLE_ORDERS = [
     ],
   },
   {
-    id: '1011', date: '03/08/2026', status: 'Confirmed',
+    id: '1011', date: '03/08/2026', status: 'បានបញ្ជាក់',
     products: [
       { name: 'ស្រាបៀរកាំបូឌា', qty: 50 },
       { name: 'អិចប្រេស', qty: 30 },
     ],
   },
   {
-    id: '1005', date: '28/07/2026', status: 'Confirmed',
+    id: '1005', date: '28/07/2026', status: 'បានបញ្ជាក់',
     products: [
       { name: 'ទឹកកាំបូឌា ១៥០០', qty: 80 },
       { name: 'កាំបូឌា ខ្មៅ', qty: 40 },
@@ -95,7 +95,7 @@ export default function HistoryModal({ outlet, onClose }: HistoryModalProps) {
           </svg>
         </IconButton>
         <div className={styles.title}>
-          <h1>Order History</h1>
+          <h1>ប្រវត្តិការបញ្ជាទិញ</h1>
           <p>{outlet.name}</p>
         </div>
       </TopBar>
@@ -105,19 +105,19 @@ export default function HistoryModal({ outlet, onClose }: HistoryModalProps) {
         {outletData && (
           <div className={styles.infoCard}>
             <div className={styles.infoRow}>
-              <span>Order Cycle</span>
-              <strong>{outletData.cycleDays} days</strong>
+              <span>វដ្តការបញ្ជាទិញ</span>
+              <strong>{outletData.cycleDays} ថ្ងៃ</strong>
             </div>
             <div className={styles.infoRow}>
-              <span>Total Orders</span>
+              <span>ការបញ្ជាទិញសរុប</span>
               <strong>{outletData.totalOrders}</strong>
             </div>
             <div className={styles.infoRow}>
-              <span>Last Order</span>
+              <span>ការបញ្ជាទិញចុងក្រោយ</span>
               <strong>{outletData.lastOrderDate}</strong>
             </div>
             <div className={styles.infoRow}>
-              <span>Status</span>
+              <span>ស្ថានភាព</span>
               <strong className={outletData.status === 'Overdue' ? styles.statusOverdue : styles.statusOnTrack}>
                 {outletData.status === 'Overdue' ? 'ហួសកាលកំណត់' : 'នៅតាមការណន្ត'}
               </strong>
@@ -127,7 +127,7 @@ export default function HistoryModal({ outlet, onClose }: HistoryModalProps) {
 
         {/* Product Frequency Graph */}
         <div className={styles.graphCard}>
-          <div className={styles.graphTitle}>Top Products Ordered</div>
+          <div className={styles.graphTitle}>ផលិតផលដែលបញ្ជាទិញច្រើន</div>
           <div className={styles.graphBars}>
             {productStats.ordered.map((stat) => (
               <div key={stat.name} className={styles.graphRow}>
@@ -144,8 +144,8 @@ export default function HistoryModal({ outlet, onClose }: HistoryModalProps) {
         {/* Recommend Products */}
         {productStats.neverOrdered.length > 0 && (
           <div className={styles.recommendCard}>
-            <div className={styles.recommendTitle}>Suggest New Products</div>
-            <p className={styles.recommendSub}>These products have never been ordered:</p>
+            <div className={styles.recommendTitle}>ផលិតផលដែលត្រូវណែនាំ</div>
+            <p className={styles.recommendSub}>ផលិតផលទាំងនេះមិនធ្លាប់ត្រូវបានបញ្ជាទិញ​ :</p>
             <div className={styles.recommendTags}>
               {productStats.neverOrdered.map((name) => (
                 <span key={name} className={styles.recommendTag}>{name}</span>
@@ -155,7 +155,7 @@ export default function HistoryModal({ outlet, onClose }: HistoryModalProps) {
         )}
 
         {/* Order History */}
-        <div className={styles.sectionTitle}>Order History</div>
+        <div className={styles.sectionTitle}>ប្រវត្តិការបញ្ជាទិញ</div>
         {SAMPLE_ORDERS.map((order) => {
           const totalCases = order.products.reduce((s, p) => s + p.qty, 0);
           const isExpanded = expandedId === order.id;
@@ -179,11 +179,11 @@ export default function HistoryModal({ outlet, onClose }: HistoryModalProps) {
                   {order.products.map((p, i) => (
                     <div key={i} className={styles.productRow}>
                       <span className={styles.productName}>{p.name}</span>
-                      <span className={styles.productQty}>{p.qty} cases</span>
+                      <span className={styles.productQty}>{p.qty} កេស</span>
                     </div>
                   ))}
                   <div className={styles.orderFooter}>
-                    <span>{order.products.length} items &middot; {totalCases} cases</span>
+                    <span>{order.products.length} មុខ &middot; {totalCases} កេស</span>
                   </div>
                 </div>
               )}

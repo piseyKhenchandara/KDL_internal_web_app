@@ -1,0 +1,177 @@
+/* ---------- District filter ---------- */
+.districtFilterRow {
+    margin: 2px 0 14px;
+}
+
+.districtSelect {
+    width: 100%;
+    padding: 10px 12px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #1a2233;
+    background: #fff;
+    border: 1px solid #E1E4EA;
+    border-radius: 10px;
+    appearance: none;
+}
+
+/* ---------- Donut chart ---------- */
+.donutWrap {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 14px 4px;
+}
+
+.donutSvg {
+    flex-shrink: 0;
+    transform: rotate(0deg);
+}
+
+.donutValue {
+    font-size: 26px;
+    font-weight: 700;
+    fill: #1a2233;
+}
+
+.donutLabel {
+    font-size: 10px;
+    fill: #8a93a3;
+}
+
+.legend {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex: 1;
+}
+
+.legendItem {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+}
+
+.legendDot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.legendLabel {
+    color: #4b5563;
+    flex: 1;
+}
+
+.legendValue {
+    font-weight: 700;
+    color: #1a2233;
+    font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Horizontal bar rows (label lives inside/against the bar, never truncated to a fixed column) ---------- */
+.barChart {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 4px 0 2px;
+}
+
+.barRow {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.barTrackFull {
+    position: relative;
+    flex: 1;
+    min-width: 0;
+    height: 38px;
+    border-radius: 8px;
+    background: var(--chart-track, #EEF0F3);
+    overflow: hidden;
+}
+
+.barTrackDashed {
+    border: 1px dashed #d7dbe3;
+    background: repeating-linear-gradient(135deg,
+            #f6f7f9,
+            #f6f7f9 6px,
+            #eef0f3 6px,
+            #eef0f3 12px);
+}
+
+.barFillFull {
+    position: absolute;
+    inset: 0 auto 0 0;
+    display: flex;
+    align-items: center;
+    padding: 0 10px;
+    border-radius: 8px;
+    transition: width 0.35s ease;
+}
+
+.labelInside {
+    color: #fff;
+    font-size: 12.5px;
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.labelOutside {
+    position: absolute;
+    top: 50%;
+    left: 10px;
+    transform: translateY(-50%);
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #4b5563;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 92%;
+}
+
+.sublabelInline {
+    font-weight: 400;
+    opacity: 0.85;
+}
+
+.barValue {
+    flex-shrink: 0;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #1a2233;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Small legend chips used above bar charts ---------- */
+.chipRow {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 2px 0 12px;
+}
+
+.chip {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 11px;
+    color: #6b7280;
+}
+
+.chipDot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+}

@@ -16,9 +16,7 @@ function formatDays(days: number): string {
   const weeks = Math.floor(days / 7);
   if (weeks === 1) return '1 week';
   if (weeks < 4) return `${weeks} weeks`;
-  const months = Math.floor(days / 30);
-  if (months === 1) return '1 month';
-  return `${months} months`;
+  return '21+ days';
 }
 
 export default function OutletRow({ outlet, onClick, onViewHistory, data }: OutletRowProps) {
