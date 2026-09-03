@@ -13,7 +13,7 @@ interface ReviewScreenProps {
   freeItems: Record<string, number>;
   products: Product[];
   onBack: () => void;
-  onConfirm: () => void;
+  onConfirm: (note?: string) => void;
   onQtyChange?: (id: string, qty: number) => void;
   source?: 'sale' | 'depot';
 }
