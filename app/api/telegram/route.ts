@@ -12,20 +12,20 @@ export async function POST(req: NextRequest) {
     // Build message matching the real group template format
     const lines: string[] = [];
 
-    // Person name (who is ordering)
-    const personName = role === 'depot' ? 'បងសុភាព' : (saleName || '—');
-    lines.push(personName);
-
     // Order type label
-    lines.push('Order ថែម');
+    
 
-    // For sale: show outlet/shop name + sale rep underneath
+    // For sale: shop name on top, sale rep name underneath
     if (role !== 'depot' && outletName) {
       lines.push(outletName);
       if (saleName) {
-        lines.push(`(${saleName})`);
+        lines.push(saleName);
       }
+    } else {
+      // Depot: person name only
+      lines.push(role === 'depot' ? 'បងសុភាព' : (saleName || '—'));
     }
+    lines.push('Order');
 
     // Regular items (water/beverage cases)
     if (regularItems && regularItems.length > 0) {
