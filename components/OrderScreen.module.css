@@ -50,6 +50,47 @@
   transform: scale(0.96);
 }
 
+.bellBtn {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.15);
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.2s;
+  position: relative;
+}
+
+.bellBtn:hover {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+.bellBtn svg {
+  width: 18px;
+  height: 18px;
+  stroke: #fff;
+}
+
+.bellBadge {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  min-width: 18px;
+  height: 18px;
+  border-radius: 9px;
+  background: #ef4444;
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 4px;
+}
+
 /* ── Tab bar (attached to header) ── */
 .tabSwitch {
   display: flex;

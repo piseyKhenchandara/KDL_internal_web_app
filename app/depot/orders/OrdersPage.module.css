@@ -1,0 +1,180 @@
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 20px;
+  text-align: center;
+  color: #6b7280;
+  font-size: 14px;
+}
+
+.empty p {
+  margin: 0 0 16px;
+}
+
+.backBtn {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 10px;
+  background: var(--red-600);
+  color: #fff;
+  font-family: 'Kantumruy Pro', sans-serif;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.list {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.card {
+  background: #fff;
+  border-radius: 14px;
+  padding: 14px 16px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  border: 1px solid #f3f4f6;
+}
+
+.cardHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.cardId {
+  font-size: 12px;
+  font-weight: 600;
+  color: #6b7280;
+}
+
+.cardStatus {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 20px;
+}
+
+.statusAccepted {
+  background: #dbeafe;
+  color: #2563eb;
+}
+
+.actionRow {
+  display: flex;
+  gap: 8px;
+}
+
+.cardItems {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 10px;
+}
+
+.cardItem {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: #374151;
+}
+
+.cardTotal {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  font-weight: 600;
+  color: #1a1a1a;
+  padding-top: 8px;
+  border-top: 1px dashed #e5e7eb;
+  margin-bottom: 8px;
+}
+
+.cardNote {
+  background: #fffbeb;
+  border-radius: 8px;
+  padding: 8px 10px;
+  font-size: 12px;
+  color: #92400e;
+  margin-bottom: 10px;
+}
+
+.cardActions {
+  display: flex;
+  gap: 8px;
+}
+
+.delayBtn {
+  flex: 1;
+  padding: 10px;
+  border: 1.5px solid #f59e0b;
+  border-radius: 10px;
+  background: #fffbeb;
+  color: #b45309;
+  font-family: 'Kantumruy Pro', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.completeBtn {
+  flex: 1;
+  padding: 10px;
+  border: none;
+  border-radius: 10px;
+  background: #dcfce7;
+  color: #16a34a;
+  font-family: 'Kantumruy Pro', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.delayForm {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.delayInput {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1.5px solid #e5e7eb;
+  border-radius: 10px;
+  font-family: 'Kantumruy Pro', sans-serif;
+  font-size: 12px;
+  outline: none;
+  box-sizing: border-box;
+}
+
+.delayInput:focus {
+  border-color: #f59e0b;
+}
+
+.confirmDelayBtn {
+  padding: 10px;
+  border: none;
+  border-radius: 10px;
+  background: #f59e0b;
+  color: #fff;
+  font-family: 'Kantumruy Pro', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.cancelBtn {
+  padding: 10px;
+  border: 1.5px solid #e5e7eb;
+  border-radius: 10px;
+  background: #fff;
+  color: #6b7280;
+  font-family: 'Kantumruy Pro', sans-serif;
+  font-size: 12px;
+  cursor: pointer;
+}

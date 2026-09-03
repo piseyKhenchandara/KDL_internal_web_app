@@ -64,6 +64,36 @@
   color: #dc2626;
 }
 
+.btnGroup {
+  display: flex;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.callBtn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1.5px solid #2563eb;
+  background: #eff6ff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: 0.15s;
+}
+
+.callBtn:hover {
+  background: #dbeafe;
+}
+
+.callBtn svg {
+  width: 16px;
+  height: 16px;
+  color: #2563eb;
+}
+
 .historyBtn {
   width: 36px;
   height: 36px;

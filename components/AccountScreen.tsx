@@ -15,7 +15,7 @@ interface Order {
   items: OrderItem[];
   totalCases: number;
   totalRingpull: number;
-  status: 'pending' | 'accepted' | 'rejected';
+  status: 'pending' | 'accepted' | 'completed' | 'rejected';
   createdAt: string;
 }
 
@@ -29,15 +29,17 @@ interface AccountScreenProps {
   phone?: string;
   showDistrict?: boolean;
   orders?: Order[];
+  onUpdateStatus?: (orderId: string, status: Order['status']) => void;
 }
 
 const STATUS_LABELS: Record<string, string> = {
   pending: 'កំពុងរង់ចាំ',
   accepted: 'បានទទួល',
+  completed: 'ដឹកជញ្ជូនរួចរាល់',
   rejected: 'បានបដិសេធ',
 };
 
-export default function AccountScreen({ onBack, onGoHome, onLogout, name, roleName, avatar, phone = '012 345 678', showDistrict = true, orders = [] }: AccountScreenProps) {
+export default function AccountScreen({ onBack, onGoHome, onLogout, name, roleName, avatar, phone = '012 345 678', showDistrict = true, orders = [], onUpdateStatus }: AccountScreenProps) {
   const { district, setDistrict } = useDistrict();
 
   return (
@@ -143,33 +145,7 @@ export default function AccountScreen({ onBack, onGoHome, onLogout, name, roleNa
           </div>
         </div>
 
-        {/* Order History */}
-        {orders.length > 0 && (
-          <div className={styles.orderHistory}>
-            <div className={styles.orderHistoryTitle}>ប្រវត្តិការកម្មង់</div>
-            {orders.map((order) => (
-              <div key={order.id} className={styles.orderCard}>
-                <div className={styles.orderCardHeader}>
-                  <span className={styles.orderCardId}>{order.id}</span>
-                  <span className={`${styles.orderCardStatus} ${order.status === 'accepted' ? styles.statusAccepted : order.status === 'rejected' ? styles.statusRejected : styles.statusPending}`}>
-                    {STATUS_LABELS[order.status]}
-                  </span>
-                </div>
-                <div className={styles.orderCardItems}>
-                  {order.items.map((item, i) => (
-                    <span key={i} className={styles.orderCardItem}>
-                      {item.name} x{item.qty}{item.freeQty ? ` (+${item.freeQty})` : ''}
-                    </span>
-                  ))}
-                </div>
-                <div className={styles.orderCardFooter}>
-                  <span>{order.totalCases} cases{order.totalRingpull > 0 && ` + ${order.totalRingpull} RP`}</span>
-                  <span>{new Date(order.createdAt).toLocaleDateString('km-KH')}</span>
-                </div>
-              </div>
-            ))}
-          </div>
-        )}
+        
       </div>
 
       <div className={styles.bottomBar}>

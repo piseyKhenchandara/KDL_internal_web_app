@@ -86,11 +86,15 @@
 }
 
 .statusValue.accepted {
-  color: #16a34a;
+  color: #2563eb;
 }
 
 .statusValue.rejected {
   color: #ef4444;
+}
+
+.statusValue.completed {
+  color: #16a34a;
 }
 
 .slip {

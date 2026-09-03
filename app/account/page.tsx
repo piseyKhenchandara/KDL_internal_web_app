@@ -13,12 +13,14 @@ const ROLE_PROFILES: Record<string, { name: string; roleName: string; avatar: st
 
 export default function AccountPage() {
   const router = useRouter();
-  const { role, setRole, handleReset, orders } = useApp();
+  const { role, setRole, handleReset, orders, updateOrderStatus } = useApp();
   const [mounted, setMounted] = useState(false);
 
   // Wait for mount to avoid hydration mismatch
   useEffect(() => {
     setMounted(true);
+    // Clear old orders with duplicate IDs from localStorage
+    localStorage.removeItem('kdl_orders');
   }, []);
 
   // Use default profile until mounted to prevent hydration error
@@ -29,6 +31,7 @@ export default function AccountPage() {
       {...profile}
       showDistrict={role !== 'depot'}
       orders={orders}
+      onUpdateStatus={updateOrderStatus}
       onBack={() => router.push(role === 'depot' ? '/depot' : role === 'admin' ? '/admin' : '/outlet')}
       onGoHome={() => router.push(role === 'depot' ? '/depot' : role === 'admin' ? '/admin' : '/outlet')}
       onLogout={() => { handleReset(); setRole('sale'); router.push('/'); }}

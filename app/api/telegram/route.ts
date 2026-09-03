@@ -7,34 +7,42 @@ const TELEGRAM_CHAT_ID = '-1003899035583';
 
 export async function POST(req: NextRequest) {
   try {
-    const { orderId, outletName, orderCode, regularItems, ringpullItems, totalCases, totalRingpull, role } = await req.json();
+    const { orderId, outletName, orderCode, regularItems, ringpullItems, totalCases, totalRingpull, role, saleName } = await req.json();
 
-    // Build message
+    // Build message matching the real group template format
     const lines: string[] = [];
-    lines.push(`🆔 ការកម្មង់ថ្មី #${orderId}`);
-    lines.push(`📍 ${outletName || '—'} (${role === 'depot' ? 'ដេប៉ូ' : 'ស្លេ'})`);
-    lines.push('');
 
+    // Person name (who is ordering)
+    const personName = role === 'depot' ? 'បងសុភាព' : (saleName || '—');
+    lines.push(personName);
+
+    // Order type label
+    lines.push('Order ថែម');
+
+    // For sale: show outlet/shop name + sale rep underneath
+    if (role !== 'depot' && outletName) {
+      lines.push(outletName);
+      if (saleName) {
+        lines.push(`(${saleName})`);
+      }
+    }
+
+    // Regular items (water/beverage cases)
     if (regularItems && regularItems.length > 0) {
-      lines.push('📦 ការកម្មង់ធម្មតា:');
       regularItems.forEach((item: { name: string; qty: number; freeQty?: number }) => {
-        lines.push(`  • ${item.name}: ${item.qty} កេស${item.freeQty ? ` (+${item.freeQty} ថែម)` : ''}`);
+        lines.push(`ដូរ ${item.name} ${item.qty}${item.freeQty ? ` (+${item.freeQty} ថែម)` : ''}`);
       });
-      lines.push('');
     }
 
+    // Ringpull items
     if (ringpullItems && ringpullItems.length > 0) {
-      lines.push('🔄 ដូរក្រវិល:');
       ringpullItems.forEach((item: { name: string; qty: number }) => {
-        lines.push(`  • ${item.name}: ${item.qty}`);
+        lines.push(`ដូរ ${item.name} ${item.qty}`);
       });
-      lines.push('');
     }
 
-    lines.push(`📊 សរុប: ${totalCases} កេស${totalRingpull > 0 ? ` + ${totalRingpull} កង់` : ''}`);
-    lines.push(`⏰ ${new Date().toLocaleString('km-KH')}`);
     lines.push('');
-    lines.push('💬 React ដោយ ✅ ដើម្បីទទួល ឬ ❌ ដើម្បីបដិសេធ');
+    lines.push(`#${orderId}`);
 
     const message = lines.join('\n');
 

@@ -12,9 +12,10 @@ export interface Order {
   items: { name: string; qty: number; freeQty?: number }[];
   totalCases: number;
   totalRingpull: number;
-  status: 'pending' | 'accepted' | 'rejected';
+  status: 'pending' | 'accepted' | 'completed' | 'rejected';
   createdAt: string;
   telegramMessageId?: number;
+  note?: string;
 }
 
 interface AppContextValue {
@@ -29,6 +30,7 @@ interface AppContextValue {
   orders: Order[];
   addOrder: (order: Omit<Order, 'id' | 'status' | 'createdAt'>) => Order;
   updateOrderStatus: (orderId: string, status: Order['status'], messageId?: number) => void;
+  updateOrderNote: (orderId: string, note: string) => void;
   handleQtyChange: (id: string, qty: number) => void;
   handleFreeQtyChange: (id: string, freeQty: number) => void;
   handleReset: () => void;
@@ -134,9 +136,9 @@ export function AppProvider({ children }: { children: ReactNode }) {
     localStorage.removeItem('kdl_role');
   }, [setSelectedOutlet]);
 
-  const handleAddOutlet = useCallback((name: string, area: string, _phone: string) => {
+  const handleAddOutlet = useCallback((name: string, area: string, phone: string) => {
     const code = Math.floor(9000000 + Math.random() * 900000).toString();
-    const newOutlet: Outlet = { name, code, area, district: area };
+    const newOutlet: Outlet = { name, code, area, district: area, phone: phone.trim() };
     setOutlets(prev => [newOutlet, ...prev]);
     setSelectedOutlet(newOutlet);
   }, [setSelectedOutlet]);
@@ -165,12 +167,18 @@ export function AppProvider({ children }: { children: ReactNode }) {
     ));
   }, []);
 
+  const updateOrderNote = useCallback((orderId: string, note: string) => {
+    setOrders(prev => prev.map(o =>
+      o.id === orderId ? { ...o, note } : o
+    ));
+  }, []);
+
   return (
     <AppContext.Provider value={{
       role, setRole,
       outlets, setOutlets,
       selectedOutlet, setSelectedOutlet,
-      cart, freeItems, orders, addOrder, updateOrderStatus,
+      cart, freeItems, orders, addOrder, updateOrderStatus, updateOrderNote,
       handleQtyChange, handleFreeQtyChange, handleReset, handleAddOutlet,
     }}>
       {children}

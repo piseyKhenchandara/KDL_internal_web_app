@@ -359,13 +359,74 @@
 }
 
 .statusAccepted {
-  background: #dcfce7;
-  color: #16a34a;
+  background: #dbeafe;
+  color: #2563eb;
 }
 
 .statusRejected {
   background: #fee2e2;
   color: #ef4444;
+}
+
+.statusCompleted {
+  background: #dcfce7;
+  color: #16a34a;
+}
+
+.orderCardNote {
+  font-size: 11px;
+  color: #92400e;
+  padding: 4px 0;
+  margin-bottom: 4px;
+}
+
+.orderActions {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.callBtn {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px;
+  border: none;
+  border-radius: 10px;
+  background: #dbeafe;
+  color: #2563eb;
+  font-family: 'Kantumruy Pro', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.rejectBtn {
+  flex: 1;
+  padding: 10px;
+  border: none;
+  border-radius: 10px;
+  background: #fee2e2;
+  color: #ef4444;
+  font-family: 'Kantumruy Pro', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.completeBtn {
+  flex: 1;
+  padding: 10px;
+  border: none;
+  border-radius: 10px;
+  background: #dcfce7;
+  color: #16a34a;
+  font-family: 'Kantumruy Pro', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
 }
 
 .orderCardItems {

@@ -172,6 +172,33 @@
   transform: scale(0.92);
 }
 
+.noteSection {
+  margin: 16px 0;
+}
+
+.noteLabel {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-soft);
+  margin-bottom: 6px;
+}
+
+.noteInput {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1.5px solid var(--line);
+  border-radius: 10px;
+  font-family: 'Kantumruy Pro', sans-serif;
+  font-size: 13px;
+  outline: none;
+  box-sizing: border-box;
+}
+
+.noteInput:focus {
+  border-color: var(--red-600);
+}
+
 .summaryCard {
   background: var(--cream);
   border-radius: var(--radius-md);

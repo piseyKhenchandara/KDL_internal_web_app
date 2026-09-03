@@ -12,10 +12,11 @@ import OutletRow from '@/components/ui/OutletRow';
 import ModalSheet from '@/components/ui/ModalSheet';
 import HistoryModal from '@/components/HistoryModal';
 import styles from '@/components/OutletScreen.module.css';
+import orderStyles from './OrdersList.module.css';
 
 export default function SaleOutletsPage() {
   const router = useRouter();
-  const { outlets, setSelectedOutlet, handleAddOutlet } = useApp();
+  const { outlets, setSelectedOutlet, handleAddOutlet, orders, updateOrderStatus } = useApp();
   const { district } = useDistrict();
   const [search, setSearch] = useState('');
   const [modalOpen, setModalOpen] = useState(false);
@@ -112,14 +113,17 @@ export default function SaleOutletsPage() {
           sortedOutlets.map((o) => {
             const outletData = OUTLET_DATA.find((d) => d.code === o.code);
             const uniqueKey = `${o.code}-${outletData?.district || 'unknown'}`;
+            const outletOrders = orders.filter(order => order.outletName === o.name).slice(0, 3);
             return (
-              <OutletRow
-                key={uniqueKey}
-                outlet={o}
-                onClick={() => handleSelect(o)}
-                onViewHistory={() => setHistoryOutlet(o)}
-                data={outletData}
-              />
+              <div key={uniqueKey}>
+                <OutletRow
+                  outlet={o}
+                  onClick={() => handleSelect(o)}
+                  onViewHistory={() => setHistoryOutlet(o)}
+                  onCall={() => window.open(`tel:${o.phone || ''}`)}
+                  data={outletData}
+                />
+              </div>
             );
           })
         )}

@@ -3,6 +3,7 @@ export interface Outlet {
   name: string;
   code: string;
   area: string;
+  phone?: string;
 }
 
 export interface Product {

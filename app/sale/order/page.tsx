@@ -1,7 +1,7 @@
 'use client';
 
 import { useRouter } from 'next/navigation';
-import { useState, useMemo, useEffect } from 'react';
+import { useState, useMemo, useEffect, useRef } from 'react';
 import { Outlet } from '@/lib/types';
 import { OUTLET_DATA } from '@/lib/outletData';
 import { useDistrict } from '@/lib/DistrictContext';
@@ -33,7 +33,16 @@ function daysSince(dateStr: string): number {
 
 export default function SaleOrderPage() {
   const router = useRouter();
-  const { selectedOutlet, setSelectedOutlet, outlets, cart, freeItems, handleQtyChange, handleFreeQtyChange } = useApp();
+  const { selectedOutlet, setSelectedOutlet, outlets, cart, freeItems, handleQtyChange, handleFreeQtyChange, orders } = useApp();
+
+  // Track which order statuses we've already "seen" — count unseen non-pending
+  const seenRef = useRef<Set<string>>(new Set());
+  useEffect(() => {
+    orders.forEach(o => {
+      if (o.status !== 'pending') seenRef.current.add(o.id);
+    });
+  }, [orders]);
+  const notificationCount = orders.filter(o => o.status !== 'pending' && !seenRef.current.has(o.id)).length;
   const [search, setSearch] = useState('');
   const [showOutletPicker, setShowOutletPicker] = useState(false);
   const [outletSearch, setOutletSearch] = useState('');
@@ -127,7 +136,10 @@ export default function SaleOrderPage() {
           <div className={styles.outletName}>{selectedOutlet?.name || '—'}</div>
           <div className={styles.outletMeta}>{selectedOutlet ? `${selectedOutlet.area} • ${selectedOutlet.code}` : ''}</div>
         </div>
-        <button className={styles.changeBtn} onClick={() => setShowOutletPicker(true)}>ប្តូរហាង</button>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+         
+          <button className={styles.changeBtn} onClick={() => setShowOutletPicker(true)}>ប្តូរហាង</button>
+        </div>
       </TopBar>
 
       <div className={styles.tabSwitch}>

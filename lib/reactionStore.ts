@@ -1,4 +1,4 @@
-type OrderStatus = 'pending' | 'accepted' | 'rejected';
+type OrderStatus = 'pending' | 'accepted' | 'completed' | 'rejected';
 
 const store = new Map<number, OrderStatus>();
 let lastOffset = 0;

@@ -1,5 +1,6 @@
 'use client';
 
+import { useState } from 'react';
 import { Outlet, Product, CartItem } from '@/lib/types';
 import TopBar from './ui/TopBar';
 import IconButton from './ui/IconButton';
@@ -18,6 +19,7 @@ interface ReviewScreenProps {
 }
 
 export default function ReviewScreen({ outlet, cart, freeItems, products, onBack, onConfirm, onQtyChange, source = 'sale' }: ReviewScreenProps) {
+  const [note, setNote] = useState('');
   const entries: CartItem[] = Object.entries(cart)
     .filter(([, qty]) => qty > 0)
     .map(([id, qty]) => ({ ...products.find((p) => p.id === id)!, qty, freeQty: freeItems[id] || 0 }));
@@ -45,9 +47,7 @@ export default function ReviewScreen({ outlet, cart, freeItems, products, onBack
       </TopBar>
 
       <div className={styles.bodyScroll}>
-        <div className={styles.sectionLabel}>
-          {outlet?.name || '—'} • {outlet?.area || '—'}
-        </div>
+       
 
         {regularEntries.map((e) => (
           <div key={e.id} className={styles.reviewItem}>
@@ -122,7 +122,20 @@ export default function ReviewScreen({ outlet, cart, freeItems, products, onBack
           </div>
         </div>
 
-        <button className={styles.confirmBtn} onClick={onConfirm}>បញ្ជាក់ការកម្មង់</button>
+        {source === 'depot' && (
+          <div className={styles.noteSection}>
+            <label className={styles.noteLabel}>កំណត់ចំណាំ (ឧ. ដឹកជញ្ជូនថ្ងៃទី ៤/៩/២០២៦)</label>
+            <input
+              type="text"
+              className={styles.noteInput}
+              placeholder="បញ្ចូលកំណត់ចំណាំ..."
+              value={note}
+              onChange={(e) => setNote(e.target.value)}
+            />
+          </div>
+        )}
+
+        <button className={styles.confirmBtn} onClick={() => onConfirm(note)}>បញ្ជាក់ការកម្មង់</button>
         <div className={styles.backLink} onClick={onBack}>ត្រឡប់ទៅជ្រើសរើសទំនិញទៀត</div>
       </div>
     </div>

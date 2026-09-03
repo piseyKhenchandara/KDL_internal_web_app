@@ -17,7 +17,7 @@ export default function DepotReviewPage() {
       products={PRODUCTS}
       source="depot"
       onBack={() => router.back()}
-      onConfirm={() => router.push('/depot/confirm')}
+      onConfirm={(note?: string) => router.push('/depot/confirm')}
       onQtyChange={handleQtyChange}
     />
   );

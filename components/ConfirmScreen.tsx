@@ -18,7 +18,7 @@ export default function ConfirmScreen({ outlet, cart, freeItems, products, role,
   const { addOrder, updateOrderStatus } = useApp();
   const [orderId, setOrderId] = useState<string>('');
   const [messageId, setMessageId] = useState<number | undefined>();
-  const [orderStatus, setOrderStatus] = useState<'pending' | 'accepted' | 'rejected'>('pending');
+  const [orderStatus, setOrderStatus] = useState<'pending' | 'accepted' | 'completed' | 'rejected'>('pending');
 
   const entries: CartItem[] = Object.entries(cart)
     .filter(([, qty]) => qty > 0)
@@ -56,6 +56,7 @@ export default function ConfirmScreen({ outlet, cart, freeItems, products, role,
             totalCases: regularCases,
             totalRingpull: ringpullCount,
             role: role || 'sale',
+            saleName: role === 'depot' ? 'បងសុភាព' : 'កែវ កុលយុត',
           }),
         });
         const data = await res.json();
@@ -84,16 +85,20 @@ export default function ConfirmScreen({ outlet, cart, freeItems, products, role,
     return () => clearTimeout(timer);
   }, [messageId, orderId, updateOrderStatus]);
 
-  // Build Telegram-style preview
-  const tgLines = ['បានរក្សាទុកការកម្មង់, ' + (outlet?.name || '—') + ' (' + orderId + ')'];
+  // Build Telegram-style preview (matches real group template)
+  const tgPersonName = role === 'depot' ? 'បងសុភាព' : 'កែវ កុលយុត';
+  const tgLines = [tgPersonName, 'Order ថែម'];
+  if (role !== 'depot' && outlet?.name) {
+    tgLines.push(outlet.name);
+    tgLines.push('(កែវ កុលយុត)');
+  }
   if (regularEntries.length > 0) {
-    tgLines.push('', 'Order');
-    regularEntries.forEach((e) => tgLines.push(e.name + ' ORD. ' + e.qty + (e.freeQty ? ` +${e.freeQty} ថែម` : '')));
+    regularEntries.forEach((e) => tgLines.push('ដូរ ' + e.name + ' ' + e.qty + (e.freeQty ? ` (+${e.freeQty} ថែម)` : '')));
   }
   if (ringpullEntries.length > 0) {
-    tgLines.push('', 'RP');
-    ringpullEntries.forEach((e) => tgLines.push(e.name + '. ' + e.qty));
+    ringpullEntries.forEach((e) => tgLines.push('ដូរ ' + e.name + ' ' + e.qty));
   }
+  tgLines.push('', '#' + orderId);
 
   // Depot: simple confirmation UI
   if (role === 'depot') {
@@ -108,22 +113,6 @@ export default function ConfirmScreen({ outlet, cart, freeItems, products, role,
 
           <h2>បានរក្សាទុកការកម្មង់</h2>
           <p className={styles.sub}>លេខកម្មង់ <span>{orderId}</span></p>
-
-          <div className={styles.statusCard}>
-            <div className={styles.statusIcon}>
-              {orderStatus === 'pending' && '⏳'}
-              {orderStatus === 'accepted' && '✅'}
-              {orderStatus === 'rejected' && '❌'}
-            </div>
-            <div className={styles.statusInfo}>
-              <span className={styles.statusLabel}>ស្ថានភាពការកម្មង់</span>
-              <span className={`${styles.statusValue} ${orderStatus === 'accepted' ? styles.accepted : ''} ${orderStatus === 'rejected' ? styles.rejected : ''}`}>
-                {orderStatus === 'pending' && 'កំពុងរង់ចាំ...'}
-                {orderStatus === 'accepted' && 'បានទទួល ✓'}
-                {orderStatus === 'rejected' && 'បានបដិសេធ ✗'}
-              </span>
-            </div>
-          </div>
 
           <div className={styles.slip}>
             {regularEntries.length > 0 && (
@@ -174,23 +163,6 @@ export default function ConfirmScreen({ outlet, cart, freeItems, products, role,
 
         <h2>បានរក្សាទុកការកម្មង់</h2>
         <p className={styles.sub}>លេខកម្មង់ <span>{orderId}</span></p>
-
-        {/* Order Status */}
-        <div className={styles.statusCard}>
-          <div className={styles.statusIcon}>
-            {orderStatus === 'pending' && '( pending )'}
-            {orderStatus === 'accepted' && '( accepted )'}
-            {orderStatus === 'rejected' && '( rejected )'}
-          </div>
-          <div className={styles.statusInfo}>
-            <span className={styles.statusLabel}>ស្ថានភាពការកម្មង់</span>
-            <span className={`${styles.statusValue} ${orderStatus === 'accepted' ? styles.accepted : ''} ${orderStatus === 'rejected' ? styles.rejected : ''}`}>
-              {orderStatus === 'pending' && 'កំពុងរង់ចាំ...'}
-              {orderStatus === 'accepted' && 'បានទទួល'}
-              {orderStatus === 'rejected' && 'បានបដិសេធ'}
-            </span>
-          </div>
-        </div>
 
         <div className={styles.slip}>
           <div className={styles.slipRow}>
