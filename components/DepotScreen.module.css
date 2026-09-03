@@ -58,8 +58,8 @@
 .tabSwitch {
   display: flex;
   background: linear-gradient(135deg, #991b1b 0%, #7f1d1d 100%);
-  padding: 0 16px 10px;
-  gap: 0;
+  padding: 8px 16px 12px;
+  gap: 12px;
   position: relative;
 }
 
@@ -75,41 +75,46 @@
 
 .tabBtn {
   flex: 1;
-  padding: 10px 8px 8px;
-  border: none;
-  background: transparent;
+  padding: 14px 12px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.1);
   font-family: 'Kantumruy Pro', sans-serif;
-  font-size: 18px;
-  font-weight: 500;
-  color: rgba(255, 255, 255, 0.45);
+  font-size: 16px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.85);
   cursor: pointer;
   transition: all 0.2s ease;
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
+  gap: 10px;
   position: relative;
 }
 
 .tabIcon {
-  width: 28px;
-  height: 28px;
+  width: 26px;
+  height: 26px;
   object-fit: contain;
-  opacity: 0.5;
+  opacity: 0.85;
   transition: opacity 0.2s ease;
 }
 
 .tabBtn:hover {
-  color: rgba(255, 255, 255, 0.7);
+  background: rgba(255, 255, 255, 0.2);
+  border-color: rgba(255, 255, 255, 0.5);
 }
 
 .tabBtn:hover .tabIcon {
-  opacity: 0.7;
+  opacity: 1;
 }
 
 .tabActive {
-  color: #fff;
-  font-weight: 600;
+  background: #fff;
+  border-color: #fff;
+  color: #991b1b;
+  font-weight: 700;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
 }
 
 .tabActive .tabIcon {
@@ -117,26 +122,23 @@
 }
 
 .tabActive::after {
-  content: '';
-  position: absolute;
-  bottom: 0;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 36px;
-  height: 3px;
-  background: #fff;
-  border-radius: 3px 3px 0 0;
+  display: none;
 }
 
 .tabBadge {
-  background: #fff;
-  color: #991b1b;
+  background: #991b1b;
+  color: #fff;
   font-size: 12px;
   font-weight: 700;
   padding: 2px 8px;
-  border-radius: 8px;
+  border-radius: 10px;
   min-width: 20px;
   text-align: center;
+}
+
+.tabActive .tabBadge {
+  background: #991b1b;
+  color: #fff;
 }
 
 /* ── Body ── */
@@ -158,10 +160,10 @@
 /* ── Cart FAB ── */
 .cartBtn {
   position: absolute;
-  right: 16px;
-  bottom: 16px;
-  width: 56px;
-  height: 56px;
+  right: 20px;
+  bottom: 32px;
+  width: 72px;
+  height: 72px;
   border-radius: 50%;
   border: none;
   background: #16a34a;
@@ -169,7 +171,7 @@
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  box-shadow: 0 4px 16px rgba(22, 163, 74, 0.4);
+  box-shadow: 0 6px 20px rgba(22, 163, 74, 0.45);
   transition: 0.15s;
 }
 
@@ -178,8 +180,8 @@
 }
 
 .cartIcon {
-  width: 36px;
-  height: 36px;
+  width: 44px;
+  height: 44px;
   object-fit: contain;
 }
 

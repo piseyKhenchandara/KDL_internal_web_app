@@ -34,10 +34,26 @@
 }
 
 .sectionLabel {
-  font-size: 14px;
-  color: var(--ink-soft);
-  margin: 2px 0 12px;
-  font-weight: 500;
+  font-size: 15px;
+  color: #1a1a1a;
+  margin: 0 0 16px;
+  font-weight: 600;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.sectionLabel::before {
+  content: '';
+  width: 10px;
+  height: 10px;
+  background: #16a34a;
+  border-radius: 50%;
+  flex-shrink: 0;
 }
 
 .reviewItem {

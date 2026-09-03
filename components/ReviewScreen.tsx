@@ -3,6 +3,7 @@
 import { Outlet, Product, CartItem } from '@/lib/types';
 import TopBar from './ui/TopBar';
 import IconButton from './ui/IconButton';
+import QtyInput from './ui/QtyInput';
 import styles from './ReviewScreen.module.css';
 
 interface ReviewScreenProps {
@@ -45,7 +46,7 @@ export default function ReviewScreen({ outlet, cart, freeItems, products, onBack
 
       <div className={styles.bodyScroll}>
         <div className={styles.sectionLabel}>
-          {outlet?.name || '—'} • {outlet?.area ? `${outlet.area} • ` : ''}{entries.length} មុខទំនិញ
+          {outlet?.name || '—'} • {outlet?.area || '—'}
         </div>
 
         {regularEntries.map((e) => (
@@ -62,15 +63,9 @@ export default function ReviewScreen({ outlet, cart, freeItems, products, onBack
             </div>
             <div className={styles.rightSection}>
               <div className={styles.qtyWrap}>
-                <input
-                  className={styles.qtyInput}
-                  type="number"
-                  min="0"
+                <QtyInput
                   value={e.qty}
-                  onChange={(event) => {
-                    const n = Math.max(0, Math.floor(Number(event.target.value)) || 0);
-                    onQtyChange?.(e.id, n);
-                  }}
+                  onChange={(qty) => onQtyChange?.(e.id, qty)}
                 />
                 <span className={styles.qtyUnit}>កេស</span>
               </div>
@@ -101,15 +96,9 @@ export default function ReviewScreen({ outlet, cart, freeItems, products, onBack
             </div>
             <div className={styles.rightSection}>
               <div className={styles.qtyWrap}>
-                <input
-                  className={styles.qtyInput}
-                  type="number"
-                  min="0"
+                <QtyInput
                   value={e.qty}
-                  onChange={(event) => {
-                    const n = Math.max(0, Math.floor(Number(event.target.value)) || 0);
-                    onQtyChange?.(e.id, n);
-                  }}
+                  onChange={(qty) => onQtyChange?.(e.id, qty)}
                 />
                 <span className={styles.qtyUnit}>កេស</span>
               </div>

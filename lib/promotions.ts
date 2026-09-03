@@ -60,3 +60,23 @@ export const PROMOTIONS: ProductPromotion[] = [
 export function getPromotionByProductId(productId: string): ProductPromotion | undefined {
   return PROMOTIONS.find((p) => p.product_id === productId);
 }
+
+// Calculate free qty based on quantity and promo tiers
+export function calculateFreeQty(productId: string, qty: number): number {
+  const promo = getPromotionByProductId(productId);
+  if (!promo || qty <= 0) return 0;
+
+  // Sort tiers by base_qty descending to find the best applicable tier
+  const sortedTiers = [...promo.promo_tiers].sort((a, b) => b.base_qty - a.base_qty);
+
+  // Find the highest tier that the qty qualifies for
+  for (const tier of sortedTiers) {
+    if (qty >= tier.base_qty) {
+      // Calculate free qty based on ratio from this tier
+      const ratio = tier.free_qty / tier.base_qty;
+      return Math.floor(qty * ratio);
+    }
+  }
+
+  return 0;
+}

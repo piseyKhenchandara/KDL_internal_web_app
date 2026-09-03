@@ -3,6 +3,19 @@
 import { createContext, useContext, useState, useCallback, useEffect, ReactNode } from 'react';
 import { Outlet } from '@/lib/types';
 import { OUTLET_DATA } from '@/lib/outletData';
+import { calculateFreeQty } from '@/lib/promotions';
+
+export interface Order {
+  id: string;
+  outletName: string;
+  outletArea: string;
+  items: { name: string; qty: number; freeQty?: number }[];
+  totalCases: number;
+  totalRingpull: number;
+  status: 'pending' | 'accepted' | 'rejected';
+  createdAt: string;
+  telegramMessageId?: number;
+}
 
 interface AppContextValue {
   role: string;
@@ -13,6 +26,9 @@ interface AppContextValue {
   setSelectedOutlet: (o: Outlet | null) => void;
   cart: Record<string, number>;
   freeItems: Record<string, number>;
+  orders: Order[];
+  addOrder: (order: Omit<Order, 'id' | 'status' | 'createdAt'>) => Order;
+  updateOrderStatus: (orderId: string, status: Order['status'], messageId?: number) => void;
   handleQtyChange: (id: string, qty: number) => void;
   handleFreeQtyChange: (id: string, freeQty: number) => void;
   handleReset: () => void;
@@ -22,6 +38,7 @@ interface AppContextValue {
 const AppContext = createContext<AppContextValue | null>(null);
 
 export function AppProvider({ children }: { children: ReactNode }) {
+  const [isHydrated, setIsHydrated] = useState(false);
   const [role, setRoleState] = useState<string>(() => {
     if (typeof window === 'undefined') return 'sale';
     return localStorage.getItem('kdl_role') || 'sale';
@@ -41,6 +58,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const [selectedOutlet, setSelectedOutletState] = useState<Outlet | null>(null);
   const [cart, setCart] = useState<Record<string, number>>({});
   const [freeItems, setFreeItems] = useState<Record<string, number>>({});
+  const [orders, setOrders] = useState<Order[]>([]);
 
   // Load from localStorage after mount (avoids hydration mismatch)
   useEffect(() => {
@@ -56,6 +74,12 @@ export function AppProvider({ children }: { children: ReactNode }) {
     if (savedFree) {
       try { setFreeItems(JSON.parse(savedFree)); } catch {}
     }
+    const savedOrders = localStorage.getItem('kdl_orders');
+    if (savedOrders) {
+      try { setOrders(JSON.parse(savedOrders)); } catch {}
+    }
+    // Mark as hydrated AFTER loading data
+    setIsHydrated(true);
   }, []);
 
   const setSelectedOutlet = useCallback((o: Outlet | null) => {
@@ -64,13 +88,18 @@ export function AppProvider({ children }: { children: ReactNode }) {
     else localStorage.removeItem('kdl_selected_outlet');
   }, []);
 
+  // Only save to localStorage AFTER hydration is complete
   useEffect(() => {
-    localStorage.setItem('kdl_cart', JSON.stringify(cart));
-  }, [cart]);
+    if (isHydrated) {
+      localStorage.setItem('kdl_cart', JSON.stringify(cart));
+    }
+  }, [cart, isHydrated]);
 
   useEffect(() => {
-    localStorage.setItem('kdl_free_items', JSON.stringify(freeItems));
-  }, [freeItems]);
+    if (isHydrated) {
+      localStorage.setItem('kdl_free_items', JSON.stringify(freeItems));
+    }
+  }, [freeItems, isHydrated]);
 
   const handleQtyChange = useCallback((id: string, qty: number) => {
     setCart(prev => {
@@ -85,6 +114,9 @@ export function AppProvider({ children }: { children: ReactNode }) {
         });
         return next;
       }
+      // Auto-calculate free qty based on promo tiers
+      const freeQty = calculateFreeQty(id, qty);
+      setFreeItems(prevFree => ({ ...prevFree, [id]: freeQty }));
       return { ...prev, [id]: qty };
     });
   }, []);
@@ -109,12 +141,37 @@ export function AppProvider({ children }: { children: ReactNode }) {
     setSelectedOutlet(newOutlet);
   }, [setSelectedOutlet]);
 
+  // Save orders to localStorage
+  useEffect(() => {
+    if (isHydrated) {
+      localStorage.setItem('kdl_orders', JSON.stringify(orders));
+    }
+  }, [orders, isHydrated]);
+
+  const addOrder = useCallback((orderData: Omit<Order, 'id' | 'status' | 'createdAt'>) => {
+    const newOrder: Order = {
+      ...orderData,
+      id: `ORD-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+      status: 'pending',
+      createdAt: new Date().toISOString(),
+    };
+    setOrders(prev => [newOrder, ...prev]);
+    return newOrder;
+  }, []);
+
+  const updateOrderStatus = useCallback((orderId: string, status: Order['status'], messageId?: number) => {
+    setOrders(prev => prev.map(o =>
+      o.id === orderId ? { ...o, status, ...(messageId && { telegramMessageId: messageId }) } : o
+    ));
+  }, []);
+
   return (
     <AppContext.Provider value={{
       role, setRole,
       outlets, setOutlets,
       selectedOutlet, setSelectedOutlet,
-      cart, freeItems, handleQtyChange, handleFreeQtyChange, handleReset, handleAddOutlet,
+      cart, freeItems, orders, addOrder, updateOrderStatus,
+      handleQtyChange, handleFreeQtyChange, handleReset, handleAddOutlet,
     }}>
       {children}
     </AppContext.Provider>
