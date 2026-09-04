@@ -54,7 +54,7 @@ export default function DepotOrdersPage() {
           className={styles.tabBtn}
           onClick={() => router.push('/depot/order')}
         >
-          <img src="/ringpulll_tab.png" alt="កម្មង់" className={styles.tabIcon} />
+          <img src="/ringpull_tab.png" alt="កម្មង់" className={styles.tabIcon} />
           កម្មង់
         </button>
         <button className={`${styles.tabBtn} ${styles.tabActive}`}>

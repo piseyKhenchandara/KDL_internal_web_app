@@ -135,7 +135,7 @@ export default function SaleRingpullPage() {
           className={styles.tabBtn}
           onClick={() => router.push('/sale/order')}
         >
-          <img src="/ringpulll_tab.png" alt="កម្មង់" className={styles.tabIcon} />
+          <img src="/ringpull_tab.png" alt="កម្មង់" className={styles.tabIcon} />
           កម្មង់
           {regularCases > 0 && <span className={styles.tabBadge}>{regularCases}</span>}
         </button>

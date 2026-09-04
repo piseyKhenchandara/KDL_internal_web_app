@@ -118,7 +118,7 @@ export default function SaleOutletsPage() {
                   outlet={o}
                   onClick={() => handleSelect(o)}
                   onViewHistory={() => setHistoryOutlet(o)}
-                  onCall={() => window.open(`tel:${o.phone || ''}`)}
+                  onCall={() => window.open(`tel:${o.phone}`)}
                   data={outletData}
                 />
               </div>

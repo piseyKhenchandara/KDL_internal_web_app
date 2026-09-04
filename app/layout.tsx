@@ -3,6 +3,7 @@ import "./globals.css";
 import styles from "./page.module.css";
 import { AppProvider } from "@/lib/AppContext";
 import { DistrictProvider } from "@/lib/DistrictContext";
+import { AdminDataProvider } from "@/lib/AdminContext";
 
 export const metadata: Metadata = {
   title: "KDL បញ្ជាទិញ",
@@ -31,11 +32,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         <AppProvider>
           <DistrictProvider>
-            <div className={styles.stage}>
-              <div className={styles.appScreen}>
-                {children}
+            <AdminDataProvider>
+              <div className={styles.stage}>
+                <div className={styles.appScreen}>
+                  {children}
+                </div>
               </div>
-            </div>
+            </AdminDataProvider>
           </DistrictProvider>
         </AppProvider>
       </body>
