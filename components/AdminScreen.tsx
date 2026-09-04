@@ -1,6 +1,6 @@
 'use client';
 
-import { useMemo } from 'react';
+import { useMemo, useState } from 'react';
 import { Outlet, Product } from '@/lib/types';
 
 import styles from './AdminScreen.module.css';
@@ -10,6 +10,7 @@ import { KANDAL_DISTRICTS, useDistrict } from '@/lib/DistrictContext';
 import BarRow from './Barrow';
 import DonutChart from './Donutchart';
 import { withFullKandalCoverage } from '@/lib/Districtcoverage';
+import AdminManage from './AdminManage';
 
 
 interface AdminScreenProps {
@@ -41,6 +42,7 @@ const STATUS_COLOR = {
 
 export default function AdminScreen({ outlets, products, onBack, onOpenAccount }: AdminScreenProps) {
   const { district, setDistrict } = useDistrict();
+  const [showManage, setShowManage] = useState(false);
 
   const filteredOutlets = useMemo(
     () => (district ? outlets.filter((o) => o.district === district) : outlets),
@@ -73,13 +75,27 @@ export default function AdminScreen({ outlets, products, onBack, onOpenAccount }
           ‹
         </button>
         <h1 className={styles.title}>ផ្ទាំងគ្រប់គ្រង</h1>
-        {onOpenAccount && (
-          <button className={styles.accountBtn} onClick={onOpenAccount} aria-label="គណនី">
-            ⚙
+        <div className={styles.headerActions}>
+          <button
+            className={`${styles.manageBtn} ${showManage ? styles.manageBtnActive : ''}`}
+            onClick={() => setShowManage(!showManage)}
+            aria-label="គ្រប់គ្រង"
+          >
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 3v1"/><path d="M12 20v1"/><path d="M5.6 5.6l.7.7"/><path d="M17.7 17.7l.7.7"/><path d="M3 12h1"/><path d="M20 12h1"/><path d="M5.6 18.4l.7-.7"/><path d="M17.7 6.3l.7-.7"/><circle cx="12" cy="12" r="4"/></svg>
           </button>
-        )}
+          {onOpenAccount && (
+            <button className={styles.accountBtn} onClick={onOpenAccount} aria-label="គណនី">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+            </button>
+          )}
+        </div>
       </div>
 
+      {showManage ? (
+        <div className={styles.managePanel}>
+          <AdminManage />
+        </div>
+      ) : (
       <div className={styles.content}>
         <div className={chartStyles.districtFilterRow}>
           <select
@@ -119,28 +135,12 @@ export default function AdminScreen({ outlets, products, onBack, onOpenAccount }
             <h2 className={styles.sectionTitle}>លក់បានថ្ងៃនេះ</h2>
             <span className={styles.totalCasesBadge}>{stats.totalCasesToday} កេស</span>
           </div>
-          {productRows.every((p) => p.qty === 0) ? (
-            <div className={styles.emptyState}>មិនទាន់មានការកម្ម៉ង់ថ្ងៃនេះទេ</div>
-          ) : (
-            <div className={chartStyles.barChart}>
-              {productRows.map((p) => (
-                <BarRow
-                  key={p.id}
-                  label={p.name}
-                  sublabel={CAT_LABEL[p.cat]}
-                  value={p.qty}
-                  max={maxQty}
-                  displayValue={`${p.qty} កេស`}
-                  color={CAT_COLOR[p.cat]}
-                  isEmpty={p.qty === 0}
-                />
-              ))}
-            </div>
-          )}
+         
         </section>
 
-        
+
       </div>
+      )}
     </div>
   );
 }

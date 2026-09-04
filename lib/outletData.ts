@@ -12,7 +12,8 @@ export interface OutletData {
   lastProducts: string;
   status: 'On track' | 'Overdue' | 'No data';
   salesperson: string;
-  district: string; // ← Add this line
+  district: string;
+  primaryPhone?: string;
 }
 
 

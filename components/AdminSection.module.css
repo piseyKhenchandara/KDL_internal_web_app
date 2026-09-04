@@ -1,0 +1,423 @@
+/* ═══════════════════════════════════════════════════════════
+   Shared styles for Admin section pages
+   Clean, minimal design
+   ═══════════════════════════════════════════════════════════ */
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* ── Form Elements ───────────────────────────────────────── */
+.formGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+@media (max-width: 360px) {
+  .formGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.addRow {
+  display: flex;
+  gap: 10px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.addRow .input {
+  flex: 1;
+  min-width: 0;
+}
+
+.input {
+  padding: 12px 14px;
+  border: 1.5px solid #e5e7eb;
+  border-radius: 10px;
+  font-family: 'Kantumruy Pro', sans-serif;
+  font-size: 14px;
+  color: #1f2937;
+  background: #fff;
+  outline: none;
+  transition: all 0.2s ease;
+  width: 100%;
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+.input:focus {
+  border-color: #b91c1c;
+  box-shadow: 0 0 0 3px rgba(185, 28, 28, 0.08);
+}
+
+.input::placeholder {
+  color: #9ca3af;
+}
+
+select.input {
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%236b7280' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  padding-right: 36px;
+}
+
+.addBtn {
+  padding: 12px 24px;
+  border: none;
+  border-radius: 10px;
+  background: #b91c1c;
+  color: #fff;
+  font-family: 'Kantumruy Pro', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+  box-sizing: border-box;
+  align-self: flex-start;
+}
+
+.addBtn:hover {
+  background: #991b1b;
+}
+
+.addBtn:active {
+  transform: scale(0.98);
+  background: #7f1d1d;
+}
+
+/* ── List Section ────────────────────────────────────────── */
+.listSection {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.listTitle {
+  font-size: 13px;
+  font-weight: 600;
+  color: #6b7280;
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.emptyText {
+  font-size: 14px;
+  color: #9ca3af;
+  text-align: center;
+  padding: 32px 16px;
+  margin: 0;
+  background: #f9fafb;
+  border-radius: 12px;
+  border: 1px dashed #e5e7eb;
+}
+
+/* ── Chip List (districts) ───────────────────────────────── */
+.chipList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: 8px;
+  background: #fff;
+  font-family: 'Kantumruy Pro', sans-serif;
+  font-size: 13px;
+  color: #374151;
+  border: 1px solid #e5e7eb;
+  max-width: 100%;
+  box-sizing: border-box;
+  transition: all 0.15s;
+}
+
+.chip:hover {
+  border-color: #d1d5db;
+  background: #f9fafb;
+}
+
+.chipReadonly {
+  background: #fffbeb;
+  border-color: #fde68a;
+  color: #92400e;
+}
+
+.chipReadonly:hover {
+  background: #fef3c7;
+  border-color: #fcd34d;
+}
+
+.chip span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.chipRemove {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border: none;
+  border-radius: 6px;
+  background: #fee2e2;
+  color: #ef4444;
+  cursor: pointer;
+  transition: all 0.15s;
+  flex-shrink: 0;
+}
+
+.chipRemove:hover {
+  background: #ef4444;
+  color: #fff;
+}
+
+.chipRemove:active {
+  transform: scale(0.92);
+}
+
+/* ── Card List (sales, products, promotions) ─────────────── */
+.cardList {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.card {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 16px;
+  border-radius: 12px;
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  width: 100%;
+  box-sizing: border-box;
+  min-width: 0;
+  transition: all 0.15s;
+}
+
+.card:hover {
+  border-color: #d1d5db;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.cardInactive {
+  opacity: 0.5;
+  background: #f9fafb;
+}
+
+.cardInfo {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.cardName {
+  font-size: 14px;
+  font-weight: 600;
+  color: #111827;
+  word-break: break-word;
+}
+
+.cardMeta {
+  font-size: 12px;
+  color: #6b7280;
+  word-break: break-word;
+}
+
+.cardActions {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.cardRemove {
+  padding: 6px 12px;
+  border: none;
+  border-radius: 6px;
+  background: #fee2e2;
+  color: #dc2626;
+  font-family: 'Kantumruy Pro', sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s;
+  white-space: nowrap;
+}
+
+.cardRemove:hover {
+  background: #ef4444;
+  color: #fff;
+}
+
+.cardRemove:active {
+  transform: scale(0.95);
+}
+
+.toggleBtn {
+  padding: 6px 12px;
+  border: none;
+  border-radius: 6px;
+  background: #f3f4f6;
+  color: #6b7280;
+  font-family: 'Kantumruy Pro', sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s;
+  white-space: nowrap;
+}
+
+.toggleBtn:hover {
+  background: #e5e7eb;
+}
+
+.toggleBtn:active {
+  transform: scale(0.95);
+}
+
+.toggleBtnActive {
+  background: #dcfce7;
+  color: #16a34a;
+}
+
+.toggleBtnActive:hover {
+  background: #bbf7d0;
+}
+
+/* ── Drag & Drop Zone ────────────────────────────────────── */
+.dropzone {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 140px;
+  padding: 24px;
+  border: 2px dashed #e5e7eb;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #fafafa 0%, #f5f5f5 100%);
+  cursor: pointer;
+  transition: all 0.25s ease;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.dropzone::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(185, 28, 28, 0.03) 0%, rgba(185, 28, 28, 0.06) 100%);
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.dropzone:hover {
+  border-color: #b91c1c;
+  background: linear-gradient(135deg, #fef2f2 0%, #fee2e2 100%);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(185, 28, 28, 0.1);
+}
+
+.dropzone:hover::before {
+  opacity: 1;
+}
+
+.dropzoneActive {
+  border-color: #b91c1c;
+  background: linear-gradient(135deg, #fef2f2 0%, #fee2e2 100%);
+  border-style: solid;
+  box-shadow: 0 0 0 4px rgba(185, 28, 28, 0.1);
+}
+
+.fileInput {
+  display: none;
+}
+
+.dropzoneContent {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  color: #6b7280;
+  font-size: 13px;
+  position: relative;
+  z-index: 1;
+}
+
+.dropzoneContent svg {
+  color: #b91c1c;
+  opacity: 0.7;
+  transition: all 0.25s ease;
+}
+
+.dropzone:hover .dropzoneContent svg {
+  opacity: 1;
+  transform: scale(1.1);
+}
+
+.dropzoneContent span {
+  font-weight: 500;
+}
+
+.previewImg {
+  max-width: 100%;
+  max-height: 160px;
+  border-radius: 10px;
+  object-fit: contain;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  position: relative;
+  z-index: 1;
+}
+
+/* ── Larger screens ──────────────────────────────────────── */
+@media (min-width: 480px) {
+  .panel {
+    gap: 28px;
+  }
+
+  .chip {
+    padding: 10px 16px;
+    font-size: 14px;
+  }
+
+  .card {
+    padding: 18px;
+  }
+
+  .cardName {
+    font-size: 15px;
+  }
+
+  .cardMeta {
+    font-size: 13px;
+  }
+}

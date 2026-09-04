@@ -153,12 +153,18 @@ export default function OutletScreen({ outlets, onSelect, onAddOutlet, onOpenAcc
           value={name}
           onChange={(e) => { setName(e.target.value); setError(false); }}
         />
-        <input
+        <select
           className={styles.formInput}
-          placeholder="តំបន់ / ស្រុក"
           value={area}
           onChange={(e) => { setArea(e.target.value); setError(false); }}
-        />
+        >
+          <option value="">ជ្រើសរើសស្រុក</option>
+          {KANDAL_DISTRICTS.map((d) => (
+            <option key={d} value={d}>
+              {d}
+            </option>
+          ))}
+        </select>
         <input
           className={styles.formInput}
           placeholder="លេខទូរស័ព្ទ (ស្រេចចិត្ត)"

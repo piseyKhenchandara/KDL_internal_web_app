@@ -55,6 +55,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
       name: item.nameKH || item.nameEN || item.code,
       area: item.district || 'Unknown',
       district: item.district || 'Unknown',
+      phone: item.primaryPhone || '',
     }))
   );
   const [selectedOutlet, setSelectedOutletState] = useState<Outlet | null>(null);

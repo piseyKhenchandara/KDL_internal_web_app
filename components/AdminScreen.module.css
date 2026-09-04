@@ -2,20 +2,28 @@
     display: flex;
     flex-direction: column;
     height: 100%;
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
     background: #f6f7f9;
+    box-sizing: border-box;
 }
 
 .header {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 14px 16px;
+    padding: 12px 12px;
     background: #fff;
     border-bottom: 1px solid #ececec;
+    width: 100%;
+    box-sizing: border-box;
+    flex-shrink: 0;
 }
 
 .backBtn,
-.accountBtn {
+.accountBtn,
+.manageBtn {
     width: 36px;
     height: 36px;
     border: none;
@@ -26,23 +34,76 @@
 }
 
 .backBtn:active,
-.accountBtn:active {
+.accountBtn:active,
+.manageBtn:active {
     background: #f0f0f0;
 }
 
+.headerActions {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.manageBtn {
+    font-size: 20px;
+    transition: all 0.15s;
+}
+
+.manageBtnActive {
+    background: #fef3c7;
+    color: #b45309;
+}
+
+.managePanel {
+    flex: 1;
+    overflow-y: auto;
+    overflow-x: hidden;
+    background: #f6f7f9;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.managePanel::-webkit-scrollbar {
+    width: 0;
+}
+
 .title {
-    font-size: 17px;
+    font-size: 16px;
     font-weight: 600;
     margin: 0;
+    flex: 1;
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 
 .content {
     flex: 1;
     overflow-y: auto;
-    padding: 16px;
+    overflow-x: hidden;
+    padding: 12px;
     display: flex;
     flex-direction: column;
-    gap: 20px;
+    gap: 16px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+@media (min-width: 480px) {
+    .header {
+        padding: 14px 16px;
+    }
+
+    .title {
+        font-size: 17px;
+    }
+
+    .content {
+        padding: 16px;
+        gap: 20px;
+    }
 }
 
 .section {
