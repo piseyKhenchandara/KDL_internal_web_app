@@ -70,7 +70,7 @@ export default function DepotRingpullPage() {
       <TopBar style={{ alignItems: 'center' }}>
         <img src="/image.png" alt="KDL" className={styles.logo} />
         <div className={styles.titleArea}>
-          <div className={styles.outletName}>សួស្តី បងសុភាព</div>
+          <div className={styles.outletName}>សួស្តី ខាណាក់7777</div>
           <div className={styles.outletMeta}>ដេប៉ូឆ្នើម</div>
         </div>
         <div className={styles.profilePic} onClick={() => router.push('/account')}>

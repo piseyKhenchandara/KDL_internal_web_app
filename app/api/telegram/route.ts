@@ -23,7 +23,7 @@ export async function POST(req: NextRequest) {
       }
     } else {
       // Depot: person name only
-      lines.push(role === 'depot' ? 'បងសុភាព' : (saleName || '—'));
+      lines.push(role === 'depot' ? 'ខាណាក់7777' : (saleName || '—'));
     }
     lines.push('Order');
 
