@@ -170,6 +170,32 @@
   box-shadow: 0 0 6px #4ade80;
 }
 
+.callAgentBtn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.callAgentIcon {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: #C0DD97;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.callAgentLabel {
+  font-size: 10px;
+  color: #173404;
+  font-weight: 600;
+  text-align: center;
+}
+
 .bodyScroll {
   flex: 1;
   overflow-y: auto;
@@ -187,6 +213,22 @@
   padding: 16px;
   margin-bottom: 16px;
   box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+}
+
+.districtDropdown {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+}
+
+.dropdownArrow {
+  margin-left: auto;
+  transition: transform 0.2s;
+}
+
+.dropdownArrowOpen {
+  transform: rotate(180deg);
 }
 
 .districtHeader {
@@ -235,6 +277,7 @@
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 8px;
+  margin-top: 16px;
 }
 
 .districtChip {
@@ -331,131 +374,6 @@
   margin-bottom: 10px;
 }
 
-.orderCard {
-  background: #fff;
-  border-radius: 12px;
-  padding: 12px 14px;
-  margin-bottom: 10px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
-}
-
-.orderCardHeader {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 8px;
-}
-
-.orderCardId {
-  font-size: 12px;
-  font-weight: 600;
-  color: #6b7280;
-}
-
-.orderCardStatus {
-  font-size: 11px;
-  font-weight: 600;
-  padding: 3px 10px;
-  border-radius: 20px;
-}
-
-.statusPending {
-  background: #fef3c7;
-  color: #b45309;
-}
-
-.statusAccepted {
-  background: #dbeafe;
-  color: #2563eb;
-}
-
-.statusRejected {
-  background: #fee2e2;
-  color: #ef4444;
-}
-
-.statusCompleted {
-  background: #dcfce7;
-  color: #16a34a;
-}
-
-.orderCardNote {
-  font-size: 11px;
-  color: #92400e;
-  padding: 4px 0;
-  margin-bottom: 4px;
-}
-
-.orderActions {
-  display: flex;
-  gap: 8px;
-  margin-top: 10px;
-}
-
-.callBtn {
-  flex: 1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  padding: 10px;
-  border: none;
-  border-radius: 10px;
-  background: #dbeafe;
-  color: #2563eb;
-  font-family: 'Kantumruy Pro', sans-serif;
-  font-size: 12px;
-  font-weight: 600;
-  cursor: pointer;
-}
-
-.rejectBtn {
-  flex: 1;
-  padding: 10px;
-  border: none;
-  border-radius: 10px;
-  background: #fee2e2;
-  color: #ef4444;
-  font-family: 'Kantumruy Pro', sans-serif;
-  font-size: 12px;
-  font-weight: 600;
-  cursor: pointer;
-}
-
-.completeBtn {
-  flex: 1;
-  padding: 10px;
-  border: none;
-  border-radius: 10px;
-  background: #dcfce7;
-  color: #16a34a;
-  font-family: 'Kantumruy Pro', sans-serif;
-  font-size: 12px;
-  font-weight: 600;
-  cursor: pointer;
-}
-
-.orderCardItems {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px 12px;
-  margin-bottom: 8px;
-}
-
-.orderCardItem {
-  font-size: 12px;
-  color: #374151;
-}
-
-.orderCardFooter {
-  display: flex;
-  justify-content: space-between;
-  font-size: 11px;
-  color: #9ca3af;
-  padding-top: 6px;
-  border-top: 1px dashed #e5e7eb;
-}
-
 /* Bottom Bar */
 .bottomBar {
   flex-shrink: 0;
@@ -503,6 +421,230 @@
   display: flex;
   align-items: center;
   gap: 6px;
+}
+
+/* ── Order History ── */
+.orderHistory {
+  margin-top: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.orderHistoryTitle {
+  font-size: 16px;
+  font-weight: 700;
+  color: #111827;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.orderHistoryTitle::before {
+  content: '';
+  width: 4px;
+  height: 18px;
+  background: #b91c1c;
+  border-radius: 2px;
+}
+
+.orderCard {
+  background: #fff;
+  border-radius: 16px;
+  padding: 18px;
+  border: 1px solid #e5e7eb;
+  transition: all 0.2s ease;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+}
+
+.orderCard:hover {
+  border-color: #d1d5db;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+  transform: translateY(-2px);
+}
+
+.orderCardHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+  padding: 12px 14px;
+  margin: -18px -18px 14px -18px;
+  background: linear-gradient(135deg, #b91c1c, #991b1b);
+  border-radius: 16px 16px 0 0;
+}
+
+.headerLeft {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.orderCardId {
+  font-size: 13px;
+  font-weight: 700;
+  color: #fff;
+  font-family: monospace;
+}
+
+.orderDate {
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.orderCardStatus {
+  font-size: 12px;
+  font-weight: 700;
+  padding: 5px 14px;
+  border-radius: 20px;
+  letter-spacing: 0.3px;
+  background: rgba(255, 255, 255, 0.95);
+  color: #b91c1c;
+}
+
+.statusPending,
+.statusAccepted,
+.statusCompleted,
+.statusRejected {
+  background: rgba(255, 255, 255, 0.95);
+  color: #b91c1c;
+}
+
+.orderCardItems {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.orderCardItem {
+  font-size: 14px;
+  color: #374151;
+  background: #f9fafb;
+  padding: 10px 14px;
+  border-radius: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border: 1px solid #f3f4f6;
+}
+
+.orderCardItem:hover {
+  background: #f3f4f6;
+}
+
+.itemQty {
+  font-weight: 700;
+  color: #b91c1c;
+  font-size: 15px;
+}
+
+.orderCardMore {
+  font-size: 13px;
+  color: #6b7280;
+  text-align: center;
+  padding: 8px;
+  background: #f9fafb;
+  border-radius: 8px;
+  font-weight: 500;
+}
+
+.orderCardFooter {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 14px;
+  margin: 0 -18px -18px -18px;
+  background: linear-gradient(135deg, #f9fafb, #f3f4f6);
+  border-top: 1px solid #e5e7eb;
+  border-radius: 0 0 16px 16px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #374151;
+}
+
+.orderActions {
+  display: flex;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.acceptBtn {
+  flex: 1;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #2563eb, #1d4ed8);
+  color: #fff;
+  font-family: 'Kantumruy Pro', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 8px rgba(37, 99, 235, 0.25);
+}
+
+.acceptBtn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.35);
+}
+
+.acceptBtn:active {
+  transform: translateY(0);
+}
+
+.completeBtn {
+  flex: 1;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #16a34a, #15803d);
+  color: #fff;
+  font-family: 'Kantumruy Pro', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 8px rgba(22, 163, 74, 0.25);
+}
+
+.completeBtn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(22, 163, 74, 0.35);
+}
+
+.completeBtn:active {
+  transform: translateY(0);
+}
+
+.userRole::before {
+}
+
+.acceptBtn:active {
+  transform: scale(0.98);
+}
+
+.completeBtn {
+  flex: 1;
+  padding: 10px 16px;
+  border: none;
+  border-radius: 8px;
+  background: #dcfce7;
+  color: #16a34a;
+  font-family: 'Kantumruy Pro', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.completeBtn:hover {
+  background: #bbf7d0;
+}
+
+.completeBtn:active {
+  transform: scale(0.98);
 }
 
 .userRole::before {

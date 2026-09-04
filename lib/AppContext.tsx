@@ -12,10 +12,13 @@ export interface Order {
   items: { name: string; qty: number; freeQty?: number }[];
   totalCases: number;
   totalRingpull: number;
-  status: 'pending' | 'accepted' | 'completed' | 'rejected';
+  status: 'pending' | 'accepted' | 'completed' | 'rejected' | 'cancelled';
   createdAt: string;
   telegramMessageId?: number;
   note?: string;
+  createdByRole?: string;
+  createdByName?: string;
+  createdByPhone?: string;
 }
 
 interface AppContextValue {
@@ -80,6 +83,78 @@ export function AppProvider({ children }: { children: ReactNode }) {
     const savedOrders = localStorage.getItem('kdl_orders');
     if (savedOrders) {
       try { setOrders(JSON.parse(savedOrders)); } catch {}
+    } else {
+      // Seed demo orders for boss testing
+      const demo: Order[] = [
+        {
+          id: 'ORD-DEMO-001',
+          outletName: 'ខាណាក់7777',
+          outletArea: 'តាខ្មៅ',
+          items: [{ name: 'ទឹកកម្ពុជា ១៥០០ ម.ល', qty: 200, freeQty: 75 }],
+          totalCases: 200, totalRingpull: 0,
+          status: 'pending',
+          createdAt: new Date(Date.now() - 1000 * 60 * 30).toISOString(),
+          createdByRole: 'depot', createdByName: 'ខាណាក់7777', createdByPhone: '+85517600100',
+        },
+        {
+          id: 'ORD-DEMO-002',
+          outletName: 'ខាណាក់7777',
+          outletArea: 'តាខ្មៅ',
+          items: [
+            { name: 'ស្រាកម្ពុជា កែង ៦៥០ ម.ល', qty: 100, freeQty: 30 },
+            { name: 'ទឹកអ៊ីស៊ី ហ្គ្រេប ២៥០ ម.ល', qty: 50 },
+          ],
+          totalCases: 150, totalRingpull: 0,
+          status: 'accepted',
+          createdAt: new Date(Date.now() - 1000 * 60 * 60 * 3).toISOString(),
+          createdByRole: 'depot', createdByName: 'ខាណាក់7777', createdByPhone: '+85517600100',
+        },
+        {
+          id: 'ORD-DEMO-003',
+          outletName: 'ខាណាក់7777',
+          outletArea: 'តាខ្មៅ',
+          items: [{ name: 'ទឹកកម្ពុជា ៦០០ ម.ល', qty: 300, freeQty: 100 }],
+          totalCases: 300, totalRingpull: 0,
+          status: 'completed',
+          createdAt: new Date(Date.now() - 1000 * 60 * 60 * 24).toISOString(),
+          createdByRole: 'depot', createdByName: 'ខាណាក់7777', createdByPhone: '+85517600100',
+        },
+        // Second depot — visible to sale
+        {
+          id: 'ORD-DEMO-004',
+          outletName: 'ណែត កញ្ចនា',
+          outletArea: 'កណ្ដាលស្ទឹង',
+          items: [{ name: 'ទឹកកម្ពុជា ១៥០០ ម.ល', qty: 400, freeQty: 160 }],
+          totalCases: 400, totalRingpull: 0,
+          status: 'pending',
+          createdAt: new Date(Date.now() - 1000 * 60 * 45).toISOString(),
+          createdByRole: 'depot', createdByName: 'ណែត កញ្ចនា', createdByPhone: '+85512600200',
+        },
+        {
+          id: 'ORD-DEMO-005',
+          outletName: 'ណែត កញ្ចនា',
+          outletArea: 'កណ្ដាលស្ទឹង',
+          items: [
+            { name: 'ស្រាកម្ពុជា ឡៃត ៣៣០ ម.ល', qty: 150, freeQty: 45 },
+            { name: 'ទឹកអ៊ីស៊ី អូរីនិច ២៥០ ម.ល', qty: 200 },
+          ],
+          totalCases: 350, totalRingpull: 0,
+          status: 'accepted',
+          createdAt: new Date(Date.now() - 1000 * 60 * 60 * 5).toISOString(),
+          createdByRole: 'depot', createdByName: 'ណែត កញ្ចនា', createdByPhone: '+85512600200',
+        },
+        {
+          id: 'ORD-DEMO-006',
+          outletName: 'ណែត កញ្ចនា',
+          outletArea: 'កណ្ដាលស្ទឹង',
+          items: [{ name: 'ស្រាកម្ពុជា កែង ៦៥០ ម.ល', qty: 80, freeQty: 20 }],
+          totalCases: 80, totalRingpull: 0,
+          status: 'completed',
+          createdAt: new Date(Date.now() - 1000 * 60 * 60 * 48).toISOString(),
+          createdByRole: 'depot', createdByName: 'ណែត កញ្ចនា', createdByPhone: '+85512600200',
+        },
+      ];
+      setOrders(demo);
     }
     // Mark as hydrated AFTER loading data
     setIsHydrated(true);
@@ -134,7 +209,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
     setSelectedOutlet(null);
     localStorage.removeItem('kdl_cart');
     localStorage.removeItem('kdl_free_items');
-    localStorage.removeItem('kdl_role');
+    // Note: NOT clearing kdl_role - role should persist across orders
   }, [setSelectedOutlet]);
 
   const handleAddOutlet = useCallback((name: string, area: string, phone: string) => {
