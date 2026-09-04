@@ -43,7 +43,7 @@ export default function DepotOrdersPage() {
           <div className={styles.outletName}>បញ្ជីការកម្មង់</div>
           <div className={styles.outletMeta}>ដេប៉ូឆ្នើម</div>
         </div>
-        <div className={styles.profilePic} onClick={() => router.push('/account')}>
+        <div className={styles.profilePic} onClick={() => router.push('/depot/account')}>
           <img src="/depot_profile.webp" alt="Depot" />
         </div>
       </TopBar>

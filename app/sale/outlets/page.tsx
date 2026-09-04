@@ -83,7 +83,7 @@ export default function SaleOutletsPage() {
           <h1>សួស្តី កែវ កុលយុត</h1>
           <p>ភ្នាក់ងារលក់</p>
         </div>
-        <div className={styles.profilePic} onClick={() => router.push('/account')}>
+        <div className={styles.profilePic} onClick={() => router.push('/sale/account')}>
           <img src="/sale_profile.jpg" alt="Sale Rep" />
         </div>
       </TopBar>

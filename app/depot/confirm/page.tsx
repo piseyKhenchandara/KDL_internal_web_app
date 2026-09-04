@@ -16,7 +16,7 @@ export default function DepotConfirmPage() {
       freeItems={freeItems}
       products={PRODUCTS}
       role="depot"
-      onNewOrder={() => { handleReset(); router.push('/depot/order'); }}
+      onNewOrder={() => { handleReset(); router.push('/depot/account'); }}
     />
   );
 }
