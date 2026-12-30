@@ -1,5 +1,11 @@
 # KDL Sales Order Management System
 
+<p align="center">
+  <img src="assets/screenshots/role_menu.png" alt="Role selection screen" width="220">
+  <img src="assets/screenshots/customer_catalog.png" alt="Product catalog for sales" width="220">
+  <img src="assets/screenshots/admin_management.png" alt="Admin management screen" width="220">
+</p>
+
 ## What is this app?
 A mobile web app for KDL (Khmer Distribution Limited) that lets Sales Reps and Depot staff place orders on their phone. When they submit an order, it **automatically sends to a Telegram group** so the warehouse/team can process it immediately.
 
@@ -270,9 +276,40 @@ When an order is submitted, this appears in the Telegram group:
 ## Technical Info
 
 - **Built with**: Next.js 16, TypeScript
-- **Data**: 841 outlets from KPI 2026 Excel
+- **Data**: 841 outlets from `assets/data/KPI 2026.xlsx`
 - **Storage**: Works offline with localStorage
 - **Notifications**: Telegram Bot API
+
+---
+
+## Project Structure
+
+```
+app/                       # Next.js App Router pages and API routes
+  page.tsx                 # role selection screen (Depot / Sale / Admin)
+  outlet/                  # legacy outlet page
+  order/                   # sales order screen
+  review/                  # order review
+  confirm/                 # order confirmation
+  sale/                    # sale role routes (outlets, order, ringpull, review, confirm, account)
+  depot/                   # depot role routes (order, ringpull, review, confirm, orders, account)
+  admin/                   # admin dashboard, products, promotions, districts, sales
+  account/                 # shared account page
+  api/telegram/            # Telegram bot routes (send order, webhook, reactions)
+  layout.tsx               # root layout
+  globals.css              # global styles
+
+components/                # UI components (OrderScreen, OutletScreen, DepotScreen, Admin*, ...)
+lib/                       # product data, outlet data, types, helpers
+public/                    # runtime assets served by the app (product images, icons)
+assets/                    # repository assets not served by the app
+  screenshots/             # README screenshots
+  images/                  # source/reference images (ringpull opener artwork, mockup captures)
+  data/                    # outlet source data (KPI 2026.xlsx, kpi_outlet_extract.csv, ...)
+  archive/                 # old backup files (index.html.bak, image.png.bak)
+
+AGENTS.md / CLAUDE.md      # Next.js 16 agent guidance
+```
 
 ---
 
